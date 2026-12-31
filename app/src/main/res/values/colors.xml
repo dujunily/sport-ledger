@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#0A0C0E</color>
+    <color name="ic_launcher_background">#1B272E</color>
+
+    <!--
+      窗口底色：Compose 首帧还没画出来时、overscroll、以及底部手势条透出来的那一层。
+      必须跟 App 自己的浅色底（0xFFFAF8F5）对齐，写死深色会在浅色模式下露黑边。
+      深色那份在 values-night/colors.xml 里。
+    -->
+    <color name="window_bg">#FAF8F5</color>
+</resources>

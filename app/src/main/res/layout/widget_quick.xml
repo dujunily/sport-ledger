@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  快记组件。整卡可点（打开 App），每个 chip 点一下 = 对应运动 +1。
+  8 个 chip 固定存在，尺寸小时把第 3、4 列 GONE 掉，剩下的自动等分宽度。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/q_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_widget_card_dark"
+    android:padding="9dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="3dp"
+        android:paddingEnd="3dp"
+        android:paddingBottom="6dp">
+
+        <TextView
+            android:id="@+id/q_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="记一笔"
+            android:textSize="10sp"
+            android:textColor="#A7B2BE"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/q_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="点一下记 1 次"
+            android:textSize="9sp"
+            android:textColor="#6E7A87"
+            android:maxLines="1"
+                android:includeFontPadding="false"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/q_chip1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏀"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="投篮"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/q_chip2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏃"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="跑步"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/q_chip3"
+            android:visibility="gone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏋"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="力量"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/q_chip4"
+            android:visibility="gone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🤸"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="拉伸"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/q_row2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/q_chip5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏸"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value5"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="羽毛球"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/q_chip6"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⏱"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value6"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name6"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="平板支撑"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/q_chip7"
+            android:visibility="gone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚴"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value7"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name7"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="骑行"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/q_chip8"
+            android:visibility="gone"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="@drawable/bg_widget_chip_dark"
+            android:padding="2dp">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/q_emoji8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🧘"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/q_value8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:text="0"
+                    android:textSize="11.5sp"
+                    android:textColor="#F2F5F7"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                android:includeFontPadding="false" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/q_name8"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="瑜伽"
+                android:textSize="8sp"
+                android:textColor="#6E7A87"
+                android:maxLines="1"
+                android:includeFontPadding="false"
+                android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

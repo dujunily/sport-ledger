@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 今日看板组件：只读汇总，整卡点击打开 App。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/t_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/bg_widget_card_dark"
+    android:paddingStart="13dp"
+    android:paddingEnd="13dp"
+    android:paddingTop="11dp"
+    android:paddingBottom="11dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/t_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="最近"
+            android:textSize="10.5sp"
+            android:textColor="#F2F5F7"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:id="@+id/t_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="10/27 周二"
+            android:textSize="9sp"
+            android:textColor="#6E7A87" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/t_total"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 笔"
+            android:textSize="10.5sp"
+            android:textColor="#C6F24E"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/t_row1"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/t_emoji1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏀"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/t_name1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:text="投篮"
+            android:textSize="11sp"
+            android:textColor="#A7B2BE"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/t_value1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 次"
+            android:textSize="11sp"
+            android:textColor="#F2F5F7"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/t_row2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/t_emoji2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏃"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/t_name2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:text="跑步"
+            android:textSize="11sp"
+            android:textColor="#A7B2BE"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/t_value2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 公里"
+            android:textSize="11sp"
+            android:textColor="#F2F5F7"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/t_row3"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/t_emoji3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏋"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/t_name3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:text="力量训练"
+            android:textSize="11sp"
+            android:textColor="#A7B2BE"
+            android:maxLines="1"
+            android:ellipsize="end" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/t_value3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 组"
+            android:textSize="11sp"
+            android:textColor="#F2F5F7"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/t_water"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:text="💧 喝水 0 / 0 ml"
+        android:textSize="9.5sp"
+        android:textColor="#6E7A87"
+        android:maxLines="1"
+        android:ellipsize="end" />
+</LinearLayout>

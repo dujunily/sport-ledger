@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">动账</string>
+    <string name="widget_quick_desc">常用运动一排格子，点一下就记 1 次</string>
+    <string name="widget_today_desc">今天的记录与喝水进度</string>
+    <string name="widget_water_desc">喝水进度条，+100 / +200 一键记录</string>
+</resources>

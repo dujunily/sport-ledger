@@ -1,0 +1,17 @@
+# ---- 构建产物与本地缓存 ----
+build/
+app/build/
+.gradle/
+.kotlin/
+captures/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# ---- 安装包：正式包请从 Releases 下载，不入库 ----
+*.apk
+*.aab
+
+# ---- Release 签名材料：绝不入库 ----
+keystore/

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 深色下窗口底色跟 darkScheme 的 background（0xFF0E1013）一致，别用纯黑 -->
+    <color name="window_bg">#0E1013</color>
+</resources>

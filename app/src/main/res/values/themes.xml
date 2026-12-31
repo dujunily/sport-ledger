@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      日间（系统浅色）这一套，深色那份在 values-night/themes.xml。
+
+      windowBackground 用 @color/window_bg 而不是写死的 @color/ink：
+      系统栏设成透明 + setDecorFitsSystemWindows(false)，
+      底部手势条（小白条）那一线透出来的就是这层底色，
+      写死深色的话，浅色模式下屏幕最底下会一直挂着一条黑边。
+
+      Compose 起来之后由 SystemBarsAppearance() 按 App 内的主题模式再校正一次
+      （App 里可以强制浅色/深色，不一定跟系统），这里只负责首帧之前不出错。
+    -->
+    <style name="Theme.Dongzhang" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!-- 浅底配深图标 -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>
